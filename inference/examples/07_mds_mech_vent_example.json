@@ -1,0 +1,23 @@
+{
+  "patient_id": "DEMO_MDS_VENT_001",
+  "demographics_age": 66,
+  "demographics_gender": 0,
+  "biometrics_bmi": 31.2,
+  "vitals_acuity": 1,
+  "vitals_temperature_mean": 99.8,
+  "vitals_heartrate_mean": 118,
+  "vitals_resprate_mean": 32,
+  "vitals_o2sat_mean": 86,
+  "vitals_sbp_mean": 96,
+  "vitals_dbp_mean": 60,
+  "labvalues_lactate_mean": 3.6,
+  "labvalues_pco2_mean": 62,
+  "labvalues_ph_mean": 7.24,
+  "labvalues_bicarbonate_mean": 20,
+  "labvalues_white_blood_cells_mean": 15.6,
+  "labvalues_creatinine_mean": 1.4,
+  "ecg_reference": "available",
+  "cxr_reference": "available",
+  "ecg_image_path": "examples/sample_ecg.png",
+  "cxr_image_path": "examples/sample_cxr.png"
+}

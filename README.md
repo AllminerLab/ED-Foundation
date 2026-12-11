@@ -84,6 +84,26 @@ Decision support across the full ED workflow.
 
 ## Quick Start
 
+### Run downstream inference
+
+The inference module supports nine ED tasks with single-patient JSON, interactive JSON input, and batch CSV prediction. It requires Python 3.10 or later. See the [inference guide](inference/README.md) for task names, input fields, and examples.
+
+The inference weights are pending release. Once available, extract the matching weights package at the repository root so that the backbone, task heads, and preprocessing statistics are under `inference/weights/`. Tasks that use images also load the vision encoder from this directory.
+
+From the repository root, run the following CPU example with the weights in place.
+
+```bash
+cd inference
+python -m pip install -r requirements.txt
+python scripts/predict_01_triage_acuity.py --input_json examples/01_triage_acuity_example.json --device cpu
+```
+
+For batch prediction, use your triage CSV from the same directory.
+
+```bash
+python scripts/infer_01_triage_acuity.py --input_csv your_triage.csv --output_csv predictions.csv --device cpu
+```
+
 ### Model Weights
 
 The pretrained weight file (`pytorch_model.bin`) is large (about 9.8GB) and is not included directly in this repository. The pretrained weights and downstream fine-tuned weights will be released after publication of the manuscript.

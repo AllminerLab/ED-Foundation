@@ -1,0 +1,20 @@
+{
+  "patient_id": "DEMO_AMI_001",
+  "age": 74,
+  "sex": "male",
+  "acuity": 1,
+  "arrival_mode": "AMBULANCE",
+  "temperature": 97.9,
+  "heart_rate": 118,
+  "respiratory_rate": 26,
+  "oxygen_saturation": 91,
+  "systolic_bp": 88,
+  "diastolic_bp": 54,
+  "pain": 7,
+  "chief_complaint": "Acute chest pain and shortness of breath",
+  "procedures": "Coronary arteriography, Percutaneous transluminal coronary angioplasty",
+  "laboratory_results": "Troponin T=1.85 ng/mL [abnormal] | Lactate=3.9 mmol/L [abnormal] | Creatinine=1.7 mg/dL [abnormal] | Potassium=4.6 mEq/L",
+  "medications": "Aspirin 325mg | Heparin Sodium | Nitroglycerin | Clopidogrel | Atorvastatin",
+  "ecg_image_path": null,
+  "cxr_image_path": null
+}

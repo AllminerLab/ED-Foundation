@@ -1,0 +1,14 @@
+{
+  "patient_id": "DEMO_TRIAGE_001",
+  "age": 68,
+  "sex": "male",
+  "temperature": 98.4,
+  "heart_rate": 116,
+  "respiratory_rate": 24,
+  "oxygen_saturation": 93,
+  "systolic_bp": 94,
+  "diastolic_bp": 58,
+  "pain": 8,
+  "arrival_mode": "AMBULANCE",
+  "chief_complaint": "Substernal chest pain radiating to left arm with diaphoresis"
+}

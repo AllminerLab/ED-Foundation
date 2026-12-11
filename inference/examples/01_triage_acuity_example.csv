@@ -1,0 +1,2 @@
+sample_id,age,sex,temperature,heart_rate,respiratory_rate,oxygen_saturation,systolic_bp,diastolic_bp,pain,arrival_mode,chief_complaint
+DEMO_TRIAGE_001,68,male,98.4,116,24,93,94,58,8,AMBULANCE,Substernal chest pain radiating to left arm with diaphoresis

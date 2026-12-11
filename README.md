@@ -10,6 +10,74 @@
 
 </div>
 
+## Run downstream inference
+
+**Downstream inference weights** · [Download ED_Foundation_v1_weights.zip from Quark Drive](https://pan.quark.cn/s/55fa5630f060?pwd=LLfF) · **Access code `LLfF`**
+
+[Download the code and example cases (ZIP)](https://github.com/AllminerLab/ED-Foundation/archive/refs/heads/main.zip) · [Browse the nine task examples](#examples-for-all-nine-tasks) · [中文推理指南与权重校验值](inference/README.md)
+
+### Install and load the weights
+
+Place the weights ZIP beside this README in the repository root. With Python 3.10 or later, run the commands below. They extract the model files to `inference/weights/` and install the inference dependencies.
+
+```bash
+python -m zipfile -e ED_Foundation_v1_weights.zip .
+cd inference
+python -m pip install -r requirements.txt
+```
+
+### Predict a triage level from a single case
+
+From `inference/`, run the [synthetic triage case](inference/examples/01_triage_acuity_example.json) on CPU.
+
+```bash
+python scripts/predict_01_triage_acuity.py --input_json examples/01_triage_acuity_example.json --device cpu
+```
+
+For `DEMO_TRIAGE_001`, the released weights returned **Level 2 (Emergent)**, with a probability of **0.999644** for ESI level 2.
+
+### Predict 24-hour ICU transfer with ECG and chest X-ray
+
+The [synthetic ICU case](inference/examples/06_mds_icu_24h_example.json) references both the [sample ECG](inference/examples/sample_ecg.png) and [sample chest X-ray](inference/examples/sample_cxr.png). Run it from the same directory.
+
+```bash
+python scripts/predict_06_mds_icu_24h.py --input_json examples/06_mds_icu_24h_example.json --device cpu
+```
+
+Selected fields from the CPU output show which images were used and the predicted probability of ICU transfer within 24 hours.
+
+```json
+{
+  "patient_id": "DEMO_MDS_ICU_001",
+  "input_mode": "multimodal",
+  "vision_modalities_used": ["ecg", "cxr"],
+  "predicted_label": "No ICU Transfer 24h",
+  "positive_probability": 0.000157
+}
+```
+
+### Run batch prediction from CSV
+
+The [triage example CSV](inference/examples/01_triage_acuity_example.csv) contains the same synthetic case as the first example. The command writes one row per case, including `sample_id`, `pred_esi_level`, and the five class probabilities.
+
+```bash
+python scripts/infer_01_triage_acuity.py --input_csv examples/01_triage_acuity_example.csv --output_csv predictions.csv --device cpu
+```
+
+### Examples for all nine tasks
+
+| Prediction task | Synthetic input | Inference scripts |
+| --- | --- | --- |
+| ESI triage level | [Case JSON](inference/examples/01_triage_acuity_example.json) | [Single case](inference/scripts/predict_01_triage_acuity.py) · [Batch CSV](inference/scripts/infer_01_triage_acuity.py) |
+| In-hospital mortality in acute myocardial infarction | [Case JSON](inference/examples/02_ami_mortality_example.json) | [Single case](inference/scripts/predict_02_ami_mortality.py) · [Batch CSV](inference/scripts/infer_02_ami_mortality.py) |
+| Hospital admission | [Case JSON](inference/examples/03_outcome_admission_example.json) | [Single case](inference/scripts/predict_03_outcome_admission.py) · [Batch CSV](inference/scripts/infer_03_outcome_admission.py) |
+| Length of stay (short, medium, long) | [Case JSON](inference/examples/04_outcome_los_example.json) | [Single case](inference/scripts/predict_04_outcome_los.py) · [Batch CSV](inference/scripts/infer_04_outcome_los.py) |
+| Severity score (0–7) | [Case JSON](inference/examples/05_outcome_severity_example.json) | [Single case](inference/scripts/predict_05_outcome_severity.py) · [Batch CSV](inference/scripts/infer_05_outcome_severity.py) |
+| ICU transfer within 24 hours | [Case JSON](inference/examples/06_mds_icu_24h_example.json) | [Single case](inference/scripts/predict_06_mds_icu_24h.py) · [Batch CSV](inference/scripts/infer_06_mds_icu_24h.py) |
+| Mechanical ventilation | [Case JSON](inference/examples/07_mds_mech_vent_example.json) | [Single case](inference/scripts/predict_07_mds_mech_vent.py) · [Batch CSV](inference/scripts/infer_07_mds_mech_vent.py) |
+| 7-day mortality | [Case JSON](inference/examples/08_mds_mort_7d_example.json) | [Single case](inference/scripts/predict_08_mds_mort_7d.py) · [Batch CSV](inference/scripts/infer_08_mds_mort_7d.py) |
+| 28-day mortality | [Case JSON](inference/examples/09_mds_mort_28d_example.json) | [Single case](inference/scripts/predict_09_mds_mort_28d.py) · [Batch CSV](inference/scripts/infer_09_mds_mort_28d.py) |
+
 ## Model Overview
 
 **ED-Foundation Model** is a general-purpose multimodal medical foundation model designed specifically for the Emergency Department (ED). It is built on the BEiT3 architecture and trained with **linear probing**, supporting a wide range of ED tasks and datasets.
@@ -83,26 +151,6 @@ Decision support across the full ED workflow.
 4. **Specialist Consultation**: Need / No need
 
 ## Quick Start
-
-### Run downstream inference
-
-The inference module supports nine ED tasks with single-patient JSON, interactive JSON input, and batch CSV prediction. It requires Python 3.10 or later. See the [inference guide](inference/README.md) for task names, input fields, and examples.
-
-Download `ED_Foundation_v1_weights.zip` from [Quark Drive](https://pan.quark.cn/s/55fa5630f060?pwd=LLfF) using access code `LLfF`. Extract the archive at the repository root to populate `inference/weights/` with the backbone, vision encoder, task heads, and preprocessing statistics. The [inference guide](inference/README.md) includes the SHA-256 checksum and extraction command.
-
-From the repository root, run the following CPU example with the weights in place.
-
-```bash
-cd inference
-python -m pip install -r requirements.txt
-python scripts/predict_01_triage_acuity.py --input_json examples/01_triage_acuity_example.json --device cpu
-```
-
-For batch prediction, use your triage CSV from the same directory.
-
-```bash
-python scripts/infer_01_triage_acuity.py --input_csv your_triage.csv --output_csv predictions.csv --device cpu
-```
 
 ### Model Weights
 
@@ -212,6 +260,7 @@ huggingface_model/
 |-- requirements.txt            # Dependencies
 |-- LICENSE                     # Apache 2.0 License
 |-- example_usage.py            # Example usage
+|-- inference/                  # Nine prediction tasks, scripts, and synthetic examples
 `-- datasets_scripts/           # Dataset scripts
     |-- DATASETS_GUIDE.md       # Dataset guide
     |-- train_template.py       # Training template

@@ -28,7 +28,7 @@ python -m pip install -r requirements.txt
 
 ### Predict a triage level from a single case
 
-From `inference/`, run the [synthetic triage case](inference/examples/01_triage_acuity_example.json) on CPU.
+From `inference/`, run the [triage example input](inference/examples/01_triage_acuity_example.json) on CPU.
 
 ```bash
 python scripts/predict_01_triage_acuity.py --input_json examples/01_triage_acuity_example.json --device cpu
@@ -38,7 +38,7 @@ For `DEMO_TRIAGE_001`, the released weights returned **Level 2 (Emergent)**, wit
 
 ### Predict 24-hour ICU transfer with ECG and chest X-ray
 
-The [synthetic ICU case](inference/examples/06_mds_icu_24h_example.json) references both the [sample ECG](inference/examples/sample_ecg.png) and [sample chest X-ray](inference/examples/sample_cxr.png). Run it from the same directory.
+The [ICU example input](inference/examples/06_mds_icu_24h_example.json) references both the [sample ECG](inference/examples/sample_ecg.png) and [sample chest X-ray](inference/examples/sample_cxr.png). Run it from the same directory.
 
 ```bash
 python scripts/predict_06_mds_icu_24h.py --input_json examples/06_mds_icu_24h_example.json --device cpu
@@ -58,7 +58,7 @@ Selected fields from the CPU output show which images were used and the predicte
 
 ### Run batch prediction from CSV
 
-The [triage example CSV](inference/examples/01_triage_acuity_example.csv) contains the same synthetic case as the first example. The command writes one row per case, including `sample_id`, `pred_esi_level`, and the five class probabilities.
+The [triage example CSV](inference/examples/01_triage_acuity_example.csv) contains the same example input as the single-case triage JSON. The command writes one row per case, including `sample_id`, `pred_esi_level`, and the five class probabilities.
 
 ```bash
 python scripts/infer_01_triage_acuity.py --input_csv examples/01_triage_acuity_example.csv --output_csv predictions.csv --device cpu
@@ -66,7 +66,7 @@ python scripts/infer_01_triage_acuity.py --input_csv examples/01_triage_acuity_e
 
 ### Examples for all nine tasks
 
-| Prediction task | Synthetic input | Inference scripts |
+| Prediction task | Example input | Inference scripts |
 | --- | --- | --- |
 | ESI triage level | [Case JSON](inference/examples/01_triage_acuity_example.json) | [Single case](inference/scripts/predict_01_triage_acuity.py) · [Batch CSV](inference/scripts/infer_01_triage_acuity.py) |
 | In-hospital mortality in acute myocardial infarction | [Case JSON](inference/examples/02_ami_mortality_example.json) | [Single case](inference/scripts/predict_02_ami_mortality.py) · [Batch CSV](inference/scripts/infer_02_ami_mortality.py) |
@@ -260,7 +260,7 @@ huggingface_model/
 |-- requirements.txt            # Dependencies
 |-- LICENSE                     # Apache 2.0 License
 |-- example_usage.py            # Example usage
-|-- inference/                  # Nine prediction tasks, scripts, and synthetic examples
+|-- inference/                  # Nine prediction tasks, scripts, and example inputs
 `-- datasets_scripts/           # Dataset scripts
     |-- DATASETS_GUIDE.md       # Dataset guide
     |-- train_template.py       # Training template

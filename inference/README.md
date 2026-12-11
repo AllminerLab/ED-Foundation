@@ -22,7 +22,7 @@ python scripts/predict_01_triage_acuity.py --input_json examples/01_triage_acuit
 ```text
 inference/
 ├── scripts/                        # 共享推理核心、9 个 CSV 入口和 9 个 JSON 入口
-├── examples/                       # 9 个合成病例、分诊 CSV 和 2 张合成示例图
+├── examples/                       # 9 份病例示例输入、分诊 CSV 和 2 张合成示例图
 ├── tokenizer/bert-base-uncased/     # 离线 BERT 分词器
 ├── weights/
 │   ├── backbone.pt                 # 文本编码器、池化层及表格适配器
@@ -54,7 +54,7 @@ inference/
 
 ### A. 批量数据集 CSV 推理（`scripts/infer_01..09_*.py`）
 
-下面的[分诊 CSV](examples/01_triage_acuity_example.csv) 与任务 1 的 [JSON 病例](examples/01_triage_acuity_example.json) 来自同一个合成样例。从 `inference/` 运行即可生成 `predictions.csv`，其中包含病例编号、预测的 ESI 等级和五个等级各自的概率。
+下面的[分诊 CSV](examples/01_triage_acuity_example.csv) 与任务 1 的 [JSON 文件](examples/01_triage_acuity_example.json) 是同一份示例输入的两种格式。从 `inference/` 运行即可生成 `predictions.csv`，其中包含病例编号、预测的 ESI 等级和五个等级各自的概率。
 
 ```bash
 python scripts/infer_01_triage_acuity.py --input_csv examples/01_triage_acuity_example.csv --output_csv predictions.csv --device cpu
@@ -79,7 +79,7 @@ python scripts/infer_06_mds_icu_24h.py \
 
 #### 1. `triage_esi` — 批量 `infer_01_triage_acuity.py` / 单例 `predict_01_triage_acuity.py`
 
-[合成病例 JSON](examples/01_triage_acuity_example.json) · [单病例脚本](scripts/predict_01_triage_acuity.py) · [批量脚本](scripts/infer_01_triage_acuity.py)
+[示例输入（JSON）](examples/01_triage_acuity_example.json) · [单病例脚本](scripts/predict_01_triage_acuity.py) · [批量脚本](scripts/infer_01_triage_acuity.py)
 
 CPU 实测中，`DEMO_TRIAGE_001` 的预测为 **Level 2 (Emergent)**，ESI 2 级对应的概率为 `0.999644`。
 
@@ -105,7 +105,7 @@ python scripts/predict_01_triage_acuity.py --input_json examples/01_triage_acuit
 
 #### 2. `ami_mortality` — 批量 `infer_02_ami_mortality.py` / 单例 `predict_02_ami_mortality.py`
 
-[合成病例 JSON](examples/02_ami_mortality_example.json) · [单病例脚本](scripts/predict_02_ami_mortality.py) · [批量脚本](scripts/infer_02_ami_mortality.py)
+[示例输入（JSON）](examples/02_ami_mortality_example.json) · [单病例脚本](scripts/predict_02_ami_mortality.py) · [批量脚本](scripts/infer_02_ami_mortality.py)
 
 ```bash
 python scripts/predict_02_ami_mortality.py --input_json examples/02_ami_mortality_example.json
@@ -135,7 +135,7 @@ python scripts/predict_02_ami_mortality.py --input_json examples/02_ami_mortalit
 
 #### 3. `outcome_admission` — 批量 `infer_03_outcome_admission.py` / 单例 `predict_03_outcome_admission.py`
 
-[合成病例 JSON](examples/03_outcome_admission_example.json) · [单病例脚本](scripts/predict_03_outcome_admission.py) · [批量脚本](scripts/infer_03_outcome_admission.py)
+[示例输入（JSON）](examples/03_outcome_admission_example.json) · [单病例脚本](scripts/predict_03_outcome_admission.py) · [批量脚本](scripts/infer_03_outcome_admission.py)
 
 ```bash
 python scripts/predict_03_outcome_admission.py --input_json examples/03_outcome_admission_example.json
@@ -181,7 +181,7 @@ python scripts/predict_03_outcome_admission.py --input_json examples/03_outcome_
 
 #### 4. `outcome_los` — 批量 `infer_04_outcome_los.py` / 单例 `predict_04_outcome_los.py`
 
-[合成病例 JSON](examples/04_outcome_los_example.json) · [单病例脚本](scripts/predict_04_outcome_los.py) · [批量脚本](scripts/infer_04_outcome_los.py)
+[示例输入（JSON）](examples/04_outcome_los_example.json) · [单病例脚本](scripts/predict_04_outcome_los.py) · [批量脚本](scripts/infer_04_outcome_los.py)
 
 ```bash
 python scripts/predict_04_outcome_los.py --input_json examples/04_outcome_los_example.json
@@ -227,7 +227,7 @@ python scripts/predict_04_outcome_los.py --input_json examples/04_outcome_los_ex
 
 #### 5. `outcome_severity` — 批量 `infer_05_outcome_severity.py` / 单例 `predict_05_outcome_severity.py`
 
-[合成病例 JSON](examples/05_outcome_severity_example.json) · [单病例脚本](scripts/predict_05_outcome_severity.py) · [批量脚本](scripts/infer_05_outcome_severity.py)
+[示例输入（JSON）](examples/05_outcome_severity_example.json) · [单病例脚本](scripts/predict_05_outcome_severity.py) · [批量脚本](scripts/infer_05_outcome_severity.py)
 
 ```bash
 python scripts/predict_05_outcome_severity.py --input_json examples/05_outcome_severity_example.json
@@ -273,7 +273,7 @@ python scripts/predict_05_outcome_severity.py --input_json examples/05_outcome_s
 
 #### 6. `mds_icu_24h` — 批量 `infer_06_mds_icu_24h.py` / 单例 `predict_06_mds_icu_24h.py`
 
-[合成病例 JSON](examples/06_mds_icu_24h_example.json) · [单病例脚本](scripts/predict_06_mds_icu_24h.py) · [批量脚本](scripts/infer_06_mds_icu_24h.py)
+[示例输入（JSON）](examples/06_mds_icu_24h_example.json) · [单病例脚本](scripts/predict_06_mds_icu_24h.py) · [批量脚本](scripts/infer_06_mds_icu_24h.py)
 
 该病例同时读取[心电图](examples/sample_ecg.png)和[胸片](examples/sample_cxr.png)。CPU 实测输出中的 `vision_modalities_used` 为 `["ecg", "cxr"]`，24 小时内转入 ICU 的预测概率为 `0.000157`。
 
@@ -312,7 +312,7 @@ python scripts/predict_06_mds_icu_24h.py --input_json examples/06_mds_icu_24h_ex
 
 #### 7. `mds_mech_vent` — 批量 `infer_07_mds_mech_vent.py` / 单例 `predict_07_mds_mech_vent.py`
 
-[合成病例 JSON](examples/07_mds_mech_vent_example.json) · [单病例脚本](scripts/predict_07_mds_mech_vent.py) · [批量脚本](scripts/infer_07_mds_mech_vent.py)
+[示例输入（JSON）](examples/07_mds_mech_vent_example.json) · [单病例脚本](scripts/predict_07_mds_mech_vent.py) · [批量脚本](scripts/infer_07_mds_mech_vent.py)
 
 ```bash
 python scripts/predict_07_mds_mech_vent.py --input_json examples/07_mds_mech_vent_example.json
@@ -345,7 +345,7 @@ python scripts/predict_07_mds_mech_vent.py --input_json examples/07_mds_mech_ven
 
 #### 8. `mds_mort_7d` — 批量 `infer_08_mds_mort_7d.py` / 单例 `predict_08_mds_mort_7d.py`
 
-[合成病例 JSON](examples/08_mds_mort_7d_example.json) · [单病例脚本](scripts/predict_08_mds_mort_7d.py) · [批量脚本](scripts/infer_08_mds_mort_7d.py)
+[示例输入（JSON）](examples/08_mds_mort_7d_example.json) · [单病例脚本](scripts/predict_08_mds_mort_7d.py) · [批量脚本](scripts/infer_08_mds_mort_7d.py)
 
 ```bash
 python scripts/predict_08_mds_mort_7d.py --input_json examples/08_mds_mort_7d_example.json
@@ -380,7 +380,7 @@ python scripts/predict_08_mds_mort_7d.py --input_json examples/08_mds_mort_7d_ex
 
 #### 9. `mds_mort_28d` — 批量 `infer_09_mds_mort_28d.py` / 单例 `predict_09_mds_mort_28d.py`
 
-[合成病例 JSON](examples/09_mds_mort_28d_example.json) · [单病例脚本](scripts/predict_09_mds_mort_28d.py) · [批量脚本](scripts/infer_09_mds_mort_28d.py)
+[示例输入（JSON）](examples/09_mds_mort_28d_example.json) · [单病例脚本](scripts/predict_09_mds_mort_28d.py) · [批量脚本](scripts/infer_09_mds_mort_28d.py)
 
 ```bash
 python scripts/predict_09_mds_mort_28d.py --input_json examples/09_mds_mort_28d_example.json

@@ -88,7 +88,7 @@ Decision support across the full ED workflow.
 
 The inference module supports nine ED tasks with single-patient JSON, interactive JSON input, and batch CSV prediction. It requires Python 3.10 or later. See the [inference guide](inference/README.md) for task names, input fields, and examples.
 
-The inference weights are pending release. Once available, extract the matching weights package at the repository root so that the backbone, task heads, and preprocessing statistics are under `inference/weights/`. Tasks that use images also load the vision encoder from this directory.
+Download `ED_Foundation_v1_weights.zip` from [Quark Drive](https://pan.quark.cn/s/55fa5630f060?pwd=LLfF) using access code `LLfF`. Extract the archive at the repository root to populate `inference/weights/` with the backbone, vision encoder, task heads, and preprocessing statistics. The [inference guide](inference/README.md) includes the SHA-256 checksum and extraction command.
 
 From the repository root, run the following CPU example with the weights in place.
 
@@ -106,7 +106,7 @@ python scripts/infer_01_triage_acuity.py --input_csv your_triage.csv --output_cs
 
 ### Model Weights
 
-The pretrained weight file (`pytorch_model.bin`) is large (about 9.8GB) and is not included directly in this repository. The pretrained weights and downstream fine-tuned weights will be released after publication of the manuscript.
+The model API example below uses the separate `pytorch_model.bin` checkpoint (about 9.8 GB). For the nine downstream prediction tasks, use the [inference weights and scripts](#run-downstream-inference).
 
 ### Install Dependencies
 

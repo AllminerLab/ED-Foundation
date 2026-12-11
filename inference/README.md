@@ -4,7 +4,15 @@
 
 ## 安装与权重
 
-推理权重待发布。获取配套权重包后，将它解压到仓库根目录，文件会放入 `inference/weights/`。以下命令从 `inference/` 运行，使用 Python 3.10 或以上版本。
+从[夸克网盘下载 ED_Foundation_v1_weights.zip](https://pan.quark.cn/s/55fa5630f060?pwd=LLfF)，提取码为 `LLfF`。压缩包共 710,262,937 字节，SHA-256 为 `667f24d39fb71ddee7dfe7b560a91935c14a0c6a765448baca652f7171bf4c54`。
+
+将压缩包放在仓库根目录，运行以下命令即可将权重解压到 `inference/weights/`。
+
+```bash
+python -m zipfile -e ED_Foundation_v1_weights.zip .
+```
+
+以下推理命令从 `inference/` 目录运行，使用 Python 3.10 或以上版本。
 
 ```bash
 python -m pip install -r requirements.txt
